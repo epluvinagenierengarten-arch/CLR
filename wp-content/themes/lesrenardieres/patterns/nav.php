@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Section Navigation
- * Slug: patterns/Nav
+ * Slug: patterns/nav
  * Categories: featured
  */
 ?>
