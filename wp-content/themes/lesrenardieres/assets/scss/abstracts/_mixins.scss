@@ -1,0 +1,17 @@
+@use "variables" as *;
+
+@mixin mobile {
+  @media (max-width: $mobile) {
+    @content;
+  }
+}
+
+// Icône SVG colorée avec la couleur du texte (via un masque)
+@mixin icon($svg, $size: 1.1em) {
+  content: "";
+  width: $size;
+  height: $size;
+  background: currentColor;
+  -webkit-mask: url($svg) center / contain no-repeat;
+  mask: url($svg) center / contain no-repeat;
+}

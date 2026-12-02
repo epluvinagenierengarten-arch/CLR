@@ -1,0 +1,16 @@
+/*!
+Theme Name: Mon thème FSE
+Author: Evaëlle Pluvinage-nierengarten
+Version: 1.4
+Requires at least: 6.0
+Requires PHP: 8.0
+*/
+
+// ⚠️ Ne pas modifier style.css à la main : il est généré à partir de ce fichier.
+// Compiler : npm run sass  (ou npm run watch pendant qu'on travaille)
+
+@use "base/base";
+@use "layout/header";
+@use "layout/nav";
+@use "layout/footer";
+@use "patterns/hero";

@@ -1,0 +1,30 @@
+@use "../abstracts/variables" as *;
+
+:root {
+  --clr-sans: #{$sans};
+  --clr-serif: #{$serif};
+  --clr-marine: #{$marine};
+  --clr-bleu: #{$bleu};
+  --clr-orange: #{$orange};
+  --clr-orange-fonce: #{$orange-fonce};
+}
+
+body {
+  font-family: $sans;
+}
+
+// Pas d'espace blanc entre l'en-tête, le hero, la nav et le footer
+.wp-site-blocks {
+  padding-top: 0;
+  padding-bottom: 0;
+
+  > * {
+    margin-block-start: 0;
+  }
+}
+
+// Mot en orange dans les titres (utilisé par le hero et les sections d'Evaëlle)
+.hero-orange {
+  color: $orange;
+  font-weight: 500;
+}

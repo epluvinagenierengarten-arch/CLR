@@ -1,0 +1,12 @@
+{
+  "name": "lesrenardieres",
+  "private": true,
+  "description": "Thème WordPress Les Renardières",
+  "scripts": {
+    "sass": "sass assets/scss/style.scss style.css --no-source-map",
+    "watch": "sass --watch assets/scss/style.scss style.css --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}
