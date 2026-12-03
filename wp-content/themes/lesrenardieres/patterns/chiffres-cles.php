@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: Chiffres clés
- * Slug: patterns/chiffres-cles
- * Categories: featured
+ * Slug: lesrenardieres/chiffres-cles
+ * Categories: lesrenardieres
  */
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"chiffres-cles","layout":{"type":"constrained"}} -->

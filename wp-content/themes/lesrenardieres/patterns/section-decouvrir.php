@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: Section Découvrir
- * Slug: patterns/section-decouvrir
- * Categories: featured
+ * Slug: lesrenardieres/section-decouvrir
+ * Categories: lesrenardieres
  */
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"section-decouvrir","layout":{"type":"constrained"}} -->
@@ -21,13 +21,13 @@
 
 <!-- wp:column -->
 <div class="wp-block-column">
-<!-- wp:pattern {"slug":"patterns/carte-redirection"} /-->
+<!-- wp:pattern {"slug":"lesrenardieres/carte-redirection"} /-->
 </div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column">
-<!-- wp:pattern {"slug":"patterns/carte-redirection"} /-->
+<!-- wp:pattern {"slug":"lesrenardieres/carte-redirection"} /-->
 </div>
 <!-- /wp:column -->
 

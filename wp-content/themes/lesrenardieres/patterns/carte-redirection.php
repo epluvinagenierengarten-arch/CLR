@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: carteRedirection
- * Slug: patterns/carte-redirection
- * Categories: featured
+ * Slug: lesrenardieres/carte-redirection
+ * Categories: lesrenardieres
  */
 ?>
 <!-- wp:cover {"dimRatio":70,"customOverlayColor":"#14284b","minHeight":280,"minHeightUnit":"px","contentPosition":"bottom left","className":"carte-redirection"} -->

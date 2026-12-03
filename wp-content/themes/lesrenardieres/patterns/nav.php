@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: Section Navigation
- * Slug: patterns/nav
- * Categories: featured
+ * Slug: lesrenardieres/nav
+ * Categories: lesrenardieres
  */
 ?>
 

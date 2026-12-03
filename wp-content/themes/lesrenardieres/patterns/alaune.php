@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: à la une accueil
- * Slug: patterns/actualites
- * Categories: featured
+ * Slug: lesrenardieres/alaune
+ * Categories: lesrenardieres
  */
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"actus","layout":{"type":"constrained"}} -->

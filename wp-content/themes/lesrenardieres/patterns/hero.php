@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: Section Hero
- * Slug: patterns/hero
- * Categories: featured
+ * Slug: lesrenardieres/hero
+ * Categories: lesrenardieres
  */
 ?>
 <!-- wp:cover {"dimRatio":100,"customOverlayColor":"#14284b","minHeight":450,"minHeightUnit":"px","contentPosition":"center left","align":"full","className":"hero-college"} -->
