@@ -23,20 +23,6 @@
 <p class="hero-college__values">Bienveillance · Respect · Inclusion</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:buttons {"className":"hero-college__buttons"} -->
-<div class="wp-block-buttons hero-college__buttons">
-
-<!-- wp:button {"className":"hero-btn hero-btn--primary"} -->
-<div class="wp-block-button hero-btn hero-btn--primary"><a class="wp-block-button__link wp-element-button" href="/le-college">Découvrir le collège</a></div>
-<!-- /wp:button -->
-
-<!-- wp:button {"className":"hero-btn hero-btn--outline is-style-outline"} -->
-<div class="wp-block-button hero-btn hero-btn--outline is-style-outline"><a class="wp-block-button__link wp-element-button" href="/actualites">Voir les actualités</a></div>
-<!-- /wp:button -->
-
-</div>
-<!-- /wp:buttons -->
-
 </div>
 <!-- /wp:group --></div></div>
 <!-- /wp:cover -->
