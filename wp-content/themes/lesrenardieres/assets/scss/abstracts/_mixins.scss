@@ -1,0 +1,47 @@
+@use "variables" as *;
+
+@mixin mobile {
+  @media (max-width: $mobile) {
+    @content;
+  }
+}
+
+// Surtitre « — À LA UNE » : petit texte majuscule avec un trait orange devant
+@mixin eyebrow($color: $orange) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color;
+
+  &::before {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    background: $orange;
+    flex-shrink: 0;
+  }
+}
+
+// Grand titre de section en serif (« Nos dernières actualités »)
+@mixin section-title($color: $bleu) {
+  margin: 0 0 2.5rem;
+  font-family: $serif;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: $color;
+}
+
+// Icône SVG colorée avec la couleur du texte (via un masque)
+@mixin icon($svg, $size: 1.1em) {
+  content: "";
+  width: $size;
+  height: $size;
+  background: currentColor;
+  -webkit-mask: url($svg) center / contain no-repeat;
+  mask: url($svg) center / contain no-repeat;
+}

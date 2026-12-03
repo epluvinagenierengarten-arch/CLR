@@ -1,0 +1,67 @@
+// Pied de page (parts/footer.html)
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.site-footer {
+  background: $bleu;
+  color: $blanc;
+  padding-left: 3rem;
+  padding-right: 3rem;
+
+  @include mobile {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  h4 {
+    margin: 0 0 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $orange;
+  }
+
+  a,
+  .footer-menu .wp-block-navigation-item__content {
+    color: $blanc;
+    font-size: 0.85rem;
+  }
+
+  .footer-menu {
+    a {
+      text-decoration: none;
+
+      &:hover {
+        color: $orange;
+      }
+    }
+
+    .wp-block-navigation-item {
+      margin-bottom: 0.3rem;
+    }
+  }
+
+  p {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    color: $blanc;
+  }
+
+  .wp-block-social-links {
+    margin-bottom: 1rem;
+  }
+
+  .wp-block-image img {
+    width: 100%;
+    max-width: 140px;
+    height: auto;
+    object-fit: cover;
+  }
+
+  &__columns {
+    @include mobile {
+      gap: 2rem;
+    }
+  }
+}

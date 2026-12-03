@@ -1,0 +1,52 @@
+// Navigation (patterns/nav.php) — bande bleue sous le hero
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.site-nav {
+  background: $bleu;
+  color: $blanc;
+  padding: 1.25rem 3rem;
+
+  @include mobile {
+    padding: 0.75rem 0.5rem;
+  }
+
+  &__menu,
+  &__menu .wp-block-navigation__container {
+    width: 100%;
+    gap: 0;
+  }
+
+  &__menu .wp-block-navigation-item {
+    flex: 1;
+    justify-content: center;
+    text-align: center;
+
+    // traits orange entre les liens
+    + .wp-block-navigation-item {
+      border-left: 2px solid $orange;
+    }
+  }
+
+  .site-nav__menu .wp-block-navigation-item__content {
+    padding: 0.35rem 1rem;
+    color: $blanc;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    &:hover {
+      color: $orange;
+    }
+
+    @include mobile {
+      padding: 0.35rem 0.4rem;
+      font-size: 0.7rem;
+    }
+  }
+
+  .site-nav__menu .current-menu-item > .wp-block-navigation-item__content {
+    color: $orange;
+  }
+}

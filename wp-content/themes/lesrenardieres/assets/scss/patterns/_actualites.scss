@@ -1,0 +1,174 @@
+// À la une — Nos dernières actualités (patterns/alaune.php)
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.actus {
+  background: $blanc;
+  padding: 4rem 5rem;
+
+  @include mobile {
+    padding: 3rem 1.25rem;
+  }
+
+  &__eyebrow {
+    @include eyebrow;
+  }
+
+  &__title {
+    @include section-title;
+  }
+
+  &__columns {
+    gap: 2rem;
+  }
+
+  &__all {
+    margin: 1.5rem 0 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    a {
+      color: $texte;
+      text-decoration: none;
+
+      &::after {
+        content: " →";
+        color: $bleu;
+      }
+
+      &:hover {
+        color: $orange;
+      }
+    }
+  }
+}
+
+// Infos communes : catégorie + date
+.actu-meta {
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+// Grand article à gauche : texte posé sur la photo
+.actu-une {
+  &__card {
+    position: relative;
+    overflow: hidden;
+    min-height: 340px;
+    background: $marine;
+  }
+
+  &__img {
+    margin: 0;
+    height: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__content {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 2rem 1.5rem 1.5rem;
+    background: linear-gradient(to top, rgba($marine, 0.9), rgba($marine, 0));
+    color: $blanc;
+
+    .actu-meta,
+    .actu-meta a {
+      color: $blanc;
+    }
+
+    .wp-block-post-title {
+      margin: 0.5rem 0;
+      font-family: $serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+
+      a {
+        color: $blanc;
+        text-decoration: none;
+      }
+    }
+
+    .wp-block-post-excerpt {
+      margin: 0 0 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .wp-block-read-more {
+      color: $blanc;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      text-decoration: none;
+
+      &::after {
+        content: " →";
+      }
+    }
+  }
+}
+
+// Badge orange de la catégorie
+.actu-badge a {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  background: $orange;
+  color: $blanc;
+}
+
+// Liste des 3 articles à droite
+.actu-liste {
+  .wp-block-post-template {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .actu-item {
+    position: relative;
+    padding: 1rem 2rem 1rem 0;
+    border-bottom: 1px solid $orange;
+
+    // flèche à droite de chaque article
+    &::after {
+      content: "→";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      color: $orange;
+    }
+
+    .actu-meta,
+    .actu-meta a {
+      color: $bleu;
+    }
+
+    .wp-block-post-title {
+      margin: 0.3rem 0 0;
+      font-size: 0.95rem;
+      font-weight: 400;
+
+      a {
+        color: $texte;
+        text-decoration: none;
+
+        &:hover {
+          color: $orange;
+        }
+      }
+    }
+  }
+}

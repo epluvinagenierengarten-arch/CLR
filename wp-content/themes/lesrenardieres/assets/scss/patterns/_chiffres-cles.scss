@@ -1,0 +1,55 @@
+// Chiffres clés — bande orange (patterns/chiffres-cles.php)
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.chiffres-cles {
+  background: $orange;
+  padding: 2.5rem 5rem;
+  color: $blanc;
+
+  @include mobile {
+    padding: 2rem 1.25rem;
+  }
+
+  &__columns {
+    gap: 0;
+    margin: 0;
+  }
+
+  &__item {
+    text-align: center;
+
+    // trait blanc entre les chiffres
+    + .chiffres-cles__item {
+      border-left: 1px solid rgba($blanc, 0.7);
+
+      @include mobile {
+        border-left: 0;
+        border-top: 1px solid rgba($blanc, 0.7);
+        padding-top: 1.5rem;
+      }
+    }
+  }
+
+  &__nombre {
+    margin: 0;
+    font-family: $serif;
+    font-variant-numeric: lining-nums;
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    line-height: 1;
+    color: $blanc;
+  }
+
+  &__unite {
+    margin-left: 0.1em;
+    font-size: 0.45em;
+  }
+
+  &__label {
+    margin: 0.5rem 0 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $blanc;
+  }
+}

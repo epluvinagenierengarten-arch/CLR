@@ -21,13 +21,13 @@
 
 <!-- wp:column -->
 <div class="wp-block-column">
-<!-- wp:pattern {"slug":"nom-du-theme/carte-redirection"} /-->
+<!-- wp:pattern {"slug":"patterns/carte-redirection"} /-->
 </div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column">
-<!-- wp:pattern {"slug":"nom-du-theme/carte-redirection"} /-->
+<!-- wp:pattern {"slug":"patterns/carte-redirection"} /-->
 </div>
 <!-- /wp:column -->
 

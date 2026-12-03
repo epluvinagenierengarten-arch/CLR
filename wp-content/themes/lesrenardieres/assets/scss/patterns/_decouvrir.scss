@@ -1,0 +1,67 @@
+// Découvrir Les Renardières (patterns/section-decouvrir.php + carte-redirection.php)
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.section-decouvrir {
+  background: $bleu;
+  padding: 4rem 5rem;
+  color: $blanc;
+
+  @include mobile {
+    padding: 3rem 1.25rem;
+  }
+
+  &__eyebrow {
+    @include eyebrow($blanc);
+  }
+
+  &__title {
+    @include section-title($blanc);
+  }
+
+  &__columns {
+    gap: 1.5rem;
+  }
+}
+
+// Carte photo avec voile bleu (« Le collège », « L'établissement »)
+.carte-redirection {
+  margin: 0;
+  padding: 1.5rem;
+  border-radius: 0;
+
+  &__eyebrow {
+    margin: 0 0 0.25rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $blanc;
+  }
+
+  &__title {
+    margin: 0 0 0.5rem;
+    font-family: $serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: $blanc;
+  }
+
+  // Le bouton « Découvrir » s'affiche comme un petit lien fléché
+  &__btn .wp-block-button__link {
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    color: $blanc;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    &::after {
+      content: " →";
+    }
+
+    &:hover {
+      color: $orange;
+    }
+  }
+}

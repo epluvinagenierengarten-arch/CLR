@@ -1,0 +1,118 @@
+// En-tête (parts/header.html → patterns/header.php)
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+$icon-mail: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='14' rx='1'/%3E%3Cpath d='m3 6 9 7 9-7'/%3E%3C/svg%3E";
+$icon-user: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E";
+$icon-external: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v6H4V6h6'/%3E%3C/svg%3E";
+
+.site-header {
+  background: $gris-clair;
+  padding: 1.5rem 4.5rem 1.5rem 3rem;
+  align-items: center;
+
+  @include mobile {
+    padding: 1rem 1.25rem;
+  }
+
+  &__logo {
+    margin: 0;
+
+    img {
+      width: 110px;
+      height: auto;
+      display: block;
+    }
+  }
+
+  &__actions {
+    gap: 2rem;
+    align-items: center;
+
+    @include mobile {
+      gap: 1rem;
+    }
+  }
+
+  // Nous contacter
+  &__contact {
+    margin: 0;
+    font-size: 1.5rem;
+
+    @include mobile {
+      display: none;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: $texte;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &::before {
+        @include icon($icon-mail);
+      }
+    }
+  }
+
+  // Bouton « Accéder à l'ENT »
+  &__ent .wp-block-button__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: $bleu;
+    color: $blanc;
+    border-radius: 6px;
+    padding: 0.55rem 1rem;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+
+    &:hover {
+      background: $bleu-fonce;
+    }
+
+    &::before {
+      @include icon($icon-user);
+    }
+
+    &::after {
+      @include icon($icon-external);
+    }
+
+    @include mobile {
+      font-size: 0.9rem;
+      padding: 0.45rem 0.75rem;
+    }
+  }
+
+  // Loupe
+  &__search .wp-block-search__button {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    color: $bleu;
+
+    svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+  }
+
+  // Burger
+  &__menu .wp-block-navigation__responsive-container-open {
+    color: $bleu;
+
+    svg {
+      width: 30px;
+      height: 30px;
+    }
+  }
+}

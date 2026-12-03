@@ -4,24 +4,10 @@
   "settings": {
     "spacing": {
       "spacingSizes": [
-        {
-          "name": "Moyen",
-          "slug": "medium",
-          "size": "3rem"
-        }
+        { "slug": "small", "name": "Petit", "size": "1.5rem" },
+        { "slug": "medium", "name": "Moyen", "size": "3rem" },
+        { "slug": "large", "name": "Grand", "size": "5rem" }
       ]
     }
-  },
-  "templateParts": [
-    {
-      "name": "header",
-      "title": "En-tête",
-      "area": "header"
-    },
-    {
-      "name": "footer",
-      "title": "Pied de page",
-      "area": "footer"
-    }
-  ]
+  }
 }
