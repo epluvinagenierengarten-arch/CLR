@@ -116,6 +116,11 @@ add_filter( 'query_loop_block_query_vars', function ( $vars, $block ) {
 	return $vars;
 }, 10, 2 );
 
+// ---------- Bloc « Carte des Renardières » (blocks/carte) ----------
+add_action( 'init', function () {
+	register_block_type( get_theme_file_path( 'blocks/carte' ) );
+} );
+
 // ---------- Catégorie « Les Renardières » dans l'outil d'insertion de blocs ----------
 add_action( 'init', function () {
 	register_block_pattern_category( 'lesrenardieres', [

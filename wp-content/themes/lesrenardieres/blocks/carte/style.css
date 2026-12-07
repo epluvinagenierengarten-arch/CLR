@@ -1,0 +1,19 @@
+.rc-carte {
+	margin: 0;
+	width: 100%;
+}
+.rc-carte__iframe {
+	display: block;
+	width: 100%;
+	min-height: 200px;
+	border: 0;
+	border-radius: 8px;
+}
+.rc-carte__adresse {
+	margin-top: 0.5em;
+	font-size: 0.95em;
+}
+.rc-carte__lien {
+	margin: 0.25em 0 0;
+	font-size: 0.9em;
+}

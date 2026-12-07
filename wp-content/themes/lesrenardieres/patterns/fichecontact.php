@@ -83,7 +83,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"fichecontact__action"} -->
-<p class="fichecontact__action"><a href="/contact">Nous trouver</a></p>
+<p class="fichecontact__action"><a href="#carte">Nous trouver</a></p>
 <!-- /wp:paragraph -->
 
 </div>
