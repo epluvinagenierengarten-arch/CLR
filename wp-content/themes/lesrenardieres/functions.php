@@ -128,3 +128,80 @@ add_action( 'init', function () {
 		'description' => 'Sections prêtes à l’emploi du site du collège.',
 	] );
 } );
+
+// ---------- Formulaire de contact (shortcode [renardieres_formulaire]) ----------
+// Le formulaire est généré à chaque affichage pour que le jeton de sécurité (nonce) reste valide.
+const RENARDIERES_CONTACT_EMAIL = '0922020w@ac-versailles.fr';
+
+add_shortcode( 'renardieres_formulaire', function () {
+	$statut = isset( $_GET['contact'] ) ? sanitize_key( $_GET['contact'] ) : '';
+	ob_start();
+	?>
+	<?php if ( 'ok' === $statut ) : ?>
+		<p class="formulaire__notice formulaire__notice--ok" role="status">Merci, votre message a bien été envoyé.</p>
+	<?php elseif ( 'erreur' === $statut ) : ?>
+		<p class="formulaire__notice formulaire__notice--erreur" role="alert">Le message n’a pas pu être envoyé. Vérifiez les champs et réessayez.</p>
+	<?php endif; ?>
+	<form class="formulaire__form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<input type="hidden" name="action" value="renardieres_contact">
+		<input type="hidden" name="redirect" value="<?php echo esc_url( get_permalink() ); ?>">
+		<?php wp_nonce_field( 'renardieres_contact', 'renardieres_contact_nonce' ); ?>
+
+		<p class="formulaire__champ">
+			<label class="screen-reader-text" for="rc-nom">Votre nom</label>
+			<input id="rc-nom" type="text" name="nom" placeholder="Votre nom" autocomplete="name" required>
+		</p>
+		<p class="formulaire__champ">
+			<label class="screen-reader-text" for="rc-email">Votre adresse email</label>
+			<input id="rc-email" type="email" name="email" placeholder="Votre adresse email" autocomplete="email" required>
+		</p>
+		<p class="formulaire__champ">
+			<label class="screen-reader-text" for="rc-message">Votre message</label>
+			<textarea id="rc-message" name="message" rows="6" placeholder="Votre message" required></textarea>
+		</p>
+
+		<!-- Champ piège anti-spam : invisible pour les humains, rempli par les robots -->
+		<p class="formulaire__piege" aria-hidden="true" style="position:absolute;left:-9999px">
+			<label for="rc-site">Ne pas remplir</label>
+			<input id="rc-site" type="text" name="site" tabindex="-1" autocomplete="off">
+		</p>
+
+		<p class="formulaire__envoyer">
+			<button type="submit" class="wp-element-button">Envoyer</button>
+		</p>
+	</form>
+	<?php
+	return ob_get_clean();
+} );
+
+// Traitement de l'envoi (visiteurs connectés ou non)
+function renardieres_traiter_contact() {
+	$retour = wp_validate_redirect( esc_url_raw( wp_unslash( $_POST['redirect'] ?? '' ) ), home_url( '/' ) );
+
+	$nonce_ok = isset( $_POST['renardieres_contact_nonce'] )
+		&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['renardieres_contact_nonce'] ) ), 'renardieres_contact' );
+
+	$nom     = sanitize_text_field( wp_unslash( $_POST['nom'] ?? '' ) );
+	$email   = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
+	$message = sanitize_textarea_field( wp_unslash( $_POST['message'] ?? '' ) );
+	$piege   = trim( wp_unslash( $_POST['site'] ?? '' ) );
+
+	// Robot détecté : on fait comme si tout allait bien, sans envoyer.
+	if ( '' !== $piege ) {
+		wp_safe_redirect( add_query_arg( 'contact', 'ok', $retour ) . '#formulaire' );
+		exit;
+	}
+
+	$envoye = false;
+	if ( $nonce_ok && '' !== $nom && is_email( $email ) && '' !== $message ) {
+		$sujet   = sprintf( '[Site du collège] Message de %s', $nom );
+		$corps   = "Nom : {$nom}\nEmail : {$email}\n\nMessage :\n{$message}\n";
+		$headers = array( sprintf( 'Reply-To: %s <%s>', str_replace( array( "\r", "\n", '<', '>' ), '', $nom ), $email ) );
+		$envoye  = wp_mail( RENARDIERES_CONTACT_EMAIL, $sujet, $corps, $headers );
+	}
+
+	wp_safe_redirect( add_query_arg( 'contact', $envoye ? 'ok' : 'erreur', $retour ) . '#formulaire' );
+	exit;
+}
+add_action( 'admin_post_nopriv_renardieres_contact', 'renardieres_traiter_contact' );
+add_action( 'admin_post_renardieres_contact', 'renardieres_traiter_contact' );

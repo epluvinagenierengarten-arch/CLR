@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Section Hero accueil
- * Slug: lesrenardieres/hero
+ * Slug: lesrenardieres/hero-accueil
  * Categories: lesrenardieres
  */
 ?>

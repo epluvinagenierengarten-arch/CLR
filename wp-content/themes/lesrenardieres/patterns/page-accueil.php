@@ -9,7 +9,7 @@
  * Viewport Width: 1400
  */
 ?>
-<!-- wp:pattern {"slug":"lesrenardieres/hero"} /-->
+<!-- wp:pattern {"slug":"lesrenardieres/hero-accueil"} /-->
 
 <!-- wp:pattern {"slug":"lesrenardieres/nav"} /-->
 

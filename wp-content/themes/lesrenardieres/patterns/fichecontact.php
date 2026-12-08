@@ -2,7 +2,7 @@
 /**
  * Title: fiche contact
  * Slug: lesrenardieres/fichecontact
- * Categories: featured
+ * Categories: lesrenardieres
  * Post Types: page
  */
 ?>
