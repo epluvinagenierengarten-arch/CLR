@@ -11,8 +11,6 @@
 ?>
 <!-- wp:pattern {"slug":"lesrenardieres/hero"} /-->
 
-<!-- wp:pattern {"slug":"lesrenardieres/nav"} /-->
-
 <!-- wp:pattern {"slug":"lesrenardieres/intro-texte"} /-->
 
 <!-- wp:pattern {"slug":"lesrenardieres/section-enseignements"} /-->
