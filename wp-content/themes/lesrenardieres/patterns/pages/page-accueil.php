@@ -20,3 +20,5 @@
 <!-- wp:pattern {"slug":"lesrenardieres/chiffres-cles"} /-->
 
 <!-- wp:pattern {"slug":"lesrenardieres/actualites"} /-->
+
+<!-- wp:pattern {"slug":"lesrenardieres/mot-directrice"} /-->

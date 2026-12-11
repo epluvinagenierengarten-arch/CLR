@@ -1,7 +1,7 @@
 /*!
 Theme Name: Mon thème FSE
 Author: Evaëlle Pluvinage-nierengarten
-Version: 1.5
+Version: 1.6
 Requires at least: 6.0
 Requires PHP: 8.0
 */
@@ -14,3 +14,6 @@ Requires PHP: 8.0
 @use "patterns/actualites";
 @use "patterns/decouvrir";
 @use "patterns/chiffres-cles";
+@use "patterns/rendez-vous";
+@use "patterns/mot-directrice";
+@use "pages/actualites" as page-actualites;

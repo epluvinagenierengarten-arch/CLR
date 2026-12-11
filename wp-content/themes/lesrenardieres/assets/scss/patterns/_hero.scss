@@ -100,3 +100,17 @@
     }
   }
 }
+
+// Variante plus basse pour les pages intérieures (Actualités, Le collège…)
+.hero-college--page {
+  padding-bottom: 2.5rem;
+
+  .hero-college__eyebrow {
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-college__title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+}

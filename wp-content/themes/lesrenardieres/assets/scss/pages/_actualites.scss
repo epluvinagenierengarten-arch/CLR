@@ -1,0 +1,151 @@
+// Page Actualités : liste de tous les articles (templates/home.html)
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.actus-page {
+  background: $blanc;
+  padding: 4rem 5rem;
+
+  @include mobile {
+    padding: 3rem 1.25rem;
+  }
+
+  &__eyebrow {
+    @include eyebrow;
+  }
+
+  &__title {
+    @include section-title;
+  }
+
+  // Grille de 2 cartes par ligne
+  .wp-block-post-template {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    gap: 2.5rem 2rem;
+  }
+}
+
+// Carte d'un article
+.actu-carte {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: $blanc;
+  border: 1px solid #e6e6e6;
+  border-bottom: 2px solid $orange;
+
+  &__img {
+    margin: 0;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.25rem 1.25rem;
+
+    > * {
+      margin: 0;
+    }
+  }
+
+  &__meta {
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: $orange;
+
+    a {
+      color: $orange;
+      text-decoration: none;
+    }
+
+    // petit tiret entre la catégorie et la date
+    .wp-block-post-date::before {
+      content: "– ";
+    }
+  }
+
+  .wp-block-post-title {
+    margin-bottom: 0.4rem;
+    font-family: $serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.2;
+
+    a {
+      color: $bleu;
+      text-decoration: none;
+
+      &:hover {
+        color: $orange;
+      }
+    }
+  }
+
+  .wp-block-post-excerpt {
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    color: $texte;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .wp-block-read-more {
+    margin-top: auto;
+
+    @include link-arrow($bleu, $bleu);
+    font-weight: 600;
+  }
+}
+
+// Pagination : bouton orange « Page suivante → »
+.actus-page__pagination {
+  margin-top: 3rem;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 0.75rem;
+
+  .wp-block-query-pagination-next,
+  .wp-block-query-pagination-previous {
+    padding: 0.55rem 1.5rem;
+    background: $orange;
+    border-radius: 3px;
+    color: $blanc;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    &:hover {
+      background: $orange-fonce;
+    }
+  }
+
+  .wp-block-query-pagination-numbers {
+    .page-numbers {
+      padding: 0 0.35rem;
+      color: $texte;
+      text-decoration: none;
+    }
+
+    .current {
+      color: $orange;
+      font-weight: 600;
+    }
+  }
+}

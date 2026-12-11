@@ -1,0 +1,84 @@
+<!-- wp:template-part {"slug":"header","tagName":"div"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group">
+
+<!-- wp:cover {"dimRatio":100,"customOverlayColor":"#14284b","minHeight":360,"minHeightUnit":"px","contentPosition":"bottom left","align":"full","className":"hero-college hero-college--page"} -->
+<div class="wp-block-cover alignfull has-custom-content-position is-position-bottom-left hero-college hero-college--page" style="min-height:360px"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim" style="background-color:#14284b"></span><div class="wp-block-cover__inner-container">
+<!-- wp:paragraph {"className":"hero-college__eyebrow"} -->
+<p class="hero-college__eyebrow">La vie du collège au quotidien</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"hero-college__title"} -->
+<h1 class="wp-block-heading hero-college__title">Actualités</h1>
+<!-- /wp:heading -->
+</div></div>
+<!-- /wp:cover -->
+
+<!-- wp:pattern {"slug":"lesrenardieres/nav"} /-->
+
+<!-- wp:group {"tagName":"section","align":"full","className":"actus-page","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull actus-page">
+
+<!-- wp:paragraph {"className":"actus-page__eyebrow"} -->
+<p class="actus-page__eyebrow">Tout savoir</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"className":"actus-page__title"} -->
+<h2 class="wp-block-heading actus-page__title">Ce qui se passe aux <span class="hero-orange">Renardières</span></h2>
+<!-- /wp:heading -->
+
+<!-- wp:query {"queryId":10,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"className":"actus-page__query"} -->
+<div class="wp-block-query actus-page__query">
+
+<!-- wp:post-template {"layout":{"type":"grid","columnCount":2}} -->
+<!-- wp:group {"className":"actu-carte","layout":{"type":"default"}} -->
+<div class="wp-block-group actu-carte">
+
+<!-- wp:post-featured-image {"isLink":true,"className":"actu-carte__img"} /-->
+
+<!-- wp:group {"className":"actu-carte__content","layout":{"type":"default"}} -->
+<div class="wp-block-group actu-carte__content">
+
+<!-- wp:group {"className":"actu-carte__meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group actu-carte__meta">
+<!-- wp:post-terms {"term":"category"} /-->
+<!-- wp:post-date {"format":"j F Y"} /-->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:post-title {"level":3,"isLink":true} /-->
+
+<!-- wp:post-excerpt {"excerptLength":20} /-->
+
+<!-- wp:read-more {"content":"Lire l’article"} /-->
+
+</div>
+<!-- /wp:group -->
+
+</div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"arrow","className":"actus-page__pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"Page précédente"} /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next {"label":"Page suivante"} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Aucune actualité pour le moment.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results -->
+
+</div>
+<!-- /wp:query -->
+
+</section>
+<!-- /wp:group -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

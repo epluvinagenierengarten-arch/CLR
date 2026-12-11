@@ -36,6 +36,24 @@
   color: $color;
 }
 
+// Petit lien en majuscules suivi d'une flèche (« Voir tout l'agenda → »)
+@mixin link-arrow($color: $texte, $arrow: $bleu) {
+  color: $color;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  &::after {
+    content: " →";
+    color: $arrow;
+  }
+
+  &:hover {
+    color: $orange;
+  }
+}
+
 // Icône SVG colorée avec la couleur du texte (via un masque)
 @mixin icon($svg, $size: 1.1em) {
   content: "";

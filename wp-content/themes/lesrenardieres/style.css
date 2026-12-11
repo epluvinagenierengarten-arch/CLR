@@ -2,7 +2,7 @@
 /*!
 Theme Name: Mon thème FSE
 Author: Evaëlle Pluvinage-nierengarten
-Version: 1.5
+Version: 1.6
 Requires at least: 6.0
 Requires PHP: 8.0
 */
@@ -326,6 +326,17 @@ body {
   color: #fff;
 }
 
+.hero-college--page {
+  padding-bottom: 2.5rem;
+}
+.hero-college--page .hero-college__eyebrow {
+  margin-bottom: 0.5rem;
+}
+.hero-college--page .hero-college__title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
 .actus {
   background: #fff;
   padding: 4rem 5rem;
@@ -604,4 +615,372 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #fff;
+}
+
+.rdv {
+  background: #fff;
+  padding: 4rem 5rem;
+}
+@media (max-width: 781px) {
+  .rdv {
+    padding: 3rem 1.25rem;
+  }
+}
+.rdv__columns {
+  gap: 3rem;
+}
+.rdv__intro {
+  display: flex;
+  flex-direction: column;
+}
+.rdv__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+}
+.rdv__eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 2px;
+  background: #e07035;
+  flex-shrink: 0;
+}
+.rdv__title {
+  margin: 0 0 2.5rem;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #1f4e8c;
+}
+.rdv__title .hero-orange {
+  display: block;
+}
+.rdv__all {
+  margin: auto 0 0;
+}
+.rdv__all a {
+  color: #1a1a1a;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.rdv__all a::after {
+  content: " →";
+  color: #1f4e8c;
+}
+.rdv__all a:hover {
+  color: #e07035;
+}
+.rdv .rdv-query .wp-block-post-template {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rdv__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 2.5rem 1.25rem 0;
+  border-bottom: 1px solid #e07035;
+}
+.rdv__item::after {
+  content: "→";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #1f4e8c;
+  font-size: 1.25rem;
+}
+.rdv__date {
+  flex: 0 0 3rem;
+  text-align: center;
+}
+.rdv__date > * {
+  margin: 0;
+}
+.rdv__jour {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+  color: #1f4e8c;
+}
+.rdv__mois {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e07035;
+}
+.rdv__infos > * {
+  margin: 0;
+}
+.rdv__nom {
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+.rdv__nom a {
+  color: #1a1a1a;
+  text-decoration: none;
+}
+.rdv__nom a:hover {
+  color: #e07035;
+}
+.rdv__meta {
+  margin-top: 0.3rem !important;
+  font-size: 0.7rem;
+  color: #1f4e8c;
+}
+
+.mot-directrice {
+  background: #fff;
+  padding: 4rem 5rem;
+}
+@media (max-width: 781px) {
+  .mot-directrice {
+    padding: 3rem 1.25rem;
+  }
+}
+.mot-directrice__columns {
+  gap: 4rem;
+}
+.mot-directrice__photo {
+  position: relative;
+  margin: 0;
+  min-height: 220px;
+  background: #f5f5f5;
+}
+.mot-directrice__photo::before {
+  content: "";
+  position: absolute;
+  top: -1rem;
+  left: -1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-top: 2px solid #e07035;
+  border-left: 2px solid #e07035;
+}
+.mot-directrice__photo::after {
+  content: "";
+  position: absolute;
+  bottom: -1rem;
+  right: -1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-bottom: 2px solid #e07035;
+  border-right: 2px solid #e07035;
+}
+.mot-directrice__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mot-directrice__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+}
+.mot-directrice__eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 2px;
+  background: #e07035;
+  flex-shrink: 0;
+}
+.mot-directrice__citation {
+  margin: 0 0 1.25rem;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: #1f4e8c;
+}
+.mot-directrice__citation mark {
+  color: #e07035 !important;
+}
+.mot-directrice__intro {
+  margin: 0 0 1.5rem;
+  max-width: 38rem;
+  font-size: 0.85rem;
+  color: #1a1a1a;
+}
+.mot-directrice__nom {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: #e07035;
+}
+.mot-directrice__equipe {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #1a1a1a;
+}
+
+.actus-page {
+  background: #fff;
+  padding: 4rem 5rem;
+}
+@media (max-width: 781px) {
+  .actus-page {
+    padding: 3rem 1.25rem;
+  }
+}
+.actus-page__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e07035;
+}
+.actus-page__eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 2px;
+  background: #e07035;
+  flex-shrink: 0;
+}
+.actus-page__title {
+  margin: 0 0 2.5rem;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #1f4e8c;
+}
+.actus-page .wp-block-post-template {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: 2.5rem 2rem;
+}
+
+.actu-carte {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-bottom: 2px solid #e07035;
+}
+.actu-carte__img {
+  margin: 0;
+}
+.actu-carte__img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.actu-carte__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem 1.25rem;
+}
+.actu-carte__content > * {
+  margin: 0;
+}
+.actu-carte__meta {
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #e07035;
+}
+.actu-carte__meta a {
+  color: #e07035;
+  text-decoration: none;
+}
+.actu-carte__meta .wp-block-post-date::before {
+  content: "– ";
+}
+.actu-carte .wp-block-post-title {
+  margin-bottom: 0.4rem;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.actu-carte .wp-block-post-title a {
+  color: #1f4e8c;
+  text-decoration: none;
+}
+.actu-carte .wp-block-post-title a:hover {
+  color: #e07035;
+}
+.actu-carte .wp-block-post-excerpt {
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  color: #1a1a1a;
+}
+.actu-carte .wp-block-post-excerpt p {
+  margin: 0;
+}
+.actu-carte .wp-block-read-more {
+  margin-top: auto;
+  color: #1f4e8c;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.actu-carte .wp-block-read-more::after {
+  content: " →";
+  color: #1f4e8c;
+}
+.actu-carte .wp-block-read-more:hover {
+  color: #e07035;
+}
+.actu-carte .wp-block-read-more {
+  font-weight: 600;
+}
+
+.actus-page__pagination {
+  margin-top: 3rem;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 0.75rem;
+}
+.actus-page__pagination .wp-block-query-pagination-next,
+.actus-page__pagination .wp-block-query-pagination-previous {
+  padding: 0.55rem 1.5rem;
+  background: #e07035;
+  border-radius: 3px;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.actus-page__pagination .wp-block-query-pagination-next:hover,
+.actus-page__pagination .wp-block-query-pagination-previous:hover {
+  background: #c85d26;
+}
+.actus-page__pagination .wp-block-query-pagination-numbers .page-numbers {
+  padding: 0 0.35rem;
+  color: #1a1a1a;
+  text-decoration: none;
+}
+.actus-page__pagination .wp-block-query-pagination-numbers .current {
+  color: #e07035;
+  font-weight: 600;
 }

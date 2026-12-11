@@ -1,0 +1,87 @@
+// Le mot de la directrice (patterns/mot_directrice.php)
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Coin orange décoratif (en haut à gauche ou en bas à droite de la photo)
+@mixin coin($pos-v, $pos-h) {
+  content: "";
+  position: absolute;
+  #{$pos-v}: -1rem;
+  #{$pos-h}: -1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-#{$pos-v}: 2px solid $orange;
+  border-#{$pos-h}: 2px solid $orange;
+}
+
+.mot-directrice {
+  background: $blanc;
+  padding: 4rem 5rem;
+
+  @include mobile {
+    padding: 3rem 1.25rem;
+  }
+
+  &__columns {
+    gap: 4rem;
+  }
+
+  &__photo {
+    position: relative;
+    margin: 0;
+    min-height: 220px;
+    background: $gris-clair;
+
+    &::before {
+      @include coin(top, left);
+    }
+
+    &::after {
+      @include coin(bottom, right);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__eyebrow {
+    @include eyebrow($texte);
+  }
+
+  &__citation {
+    margin: 0 0 1.25rem;
+    font-family: $serif;
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 400;
+    line-height: 1.25;
+    color: $bleu;
+
+    mark {
+      color: $orange !important;
+    }
+  }
+
+  &__intro {
+    margin: 0 0 1.5rem;
+    max-width: 38rem;
+    font-size: 0.85rem;
+    color: $texte;
+  }
+
+  &__nom {
+    margin: 0;
+    font-family: $serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: $orange;
+  }
+
+  &__equipe {
+    margin: 0;
+    font-size: 0.8rem;
+    color: $texte;
+  }
+}
