@@ -17,6 +17,14 @@ add_action( 'wp_enqueue_scripts', function () {
 		array( 'lesrenardieres-fonts' ),
 		wp_get_theme()->get( 'Version' )
 	);
+	// Onglets 5e / 4e / 3e de la section « Choisir un niveau » (patterns/niveaux.php).
+	wp_enqueue_script(
+		'lesrenardieres-niveaux',
+		get_theme_file_uri( 'assets/js/niveaux.js' ),
+		array(),
+		wp_get_theme()->get( 'Version' ),
+		array( 'strategy' => 'defer', 'in_footer' => true )
+	);
 } );
 
 // Applique aussi la police et style.css dans l'éditeur de site.
